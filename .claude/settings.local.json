@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C /var/www/cartilha add README.md)",
+      "Bash(git -C /var/www/cartilha commit -m ' *)",
+      "Bash(git -C /var/www/cartilha push origin main)"
+    ]
+  }
+}
