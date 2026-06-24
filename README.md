@@ -1,58 +1,159 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://img.shields.io/badge/Laravel-11-red?style=for-the-badge&logo=laravel" />
+  <img src="https://img.shields.io/badge/PostgreSQL-PostGIS-blue?style=for-the-badge&logo=postgresql" />
+  <img src="https://img.shields.io/badge/Claude-Sonnet_4.6-purple?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Licença-MIT-green?style=for-the-badge" />
 </p>
 
-## About Laravel
+<h1 align="center">🌿 CARtilha</h1>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+  <strong>Assistente inteligente para o Cadastro Ambiental Rural (CAR)</strong><br/>
+  Traduz o Código Florestal em linguagem simples e interpreta a situação real de cada imóvel rural com dados geoespaciais do SICAR.
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🎯 Sobre o Projeto
 
-## Learning Laravel
+O **CARtilha** é uma plataforma web open source desenvolvida para o **haCARthon 2026** — Maratona de Soluções para o CAR, promovida por MGI, FBDS, ENAP e Impact Hub Brasil.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+A solução atende ao **Desafio 3: Aumentar o entendimento das Legislações do CAR**, respondendo à pergunta:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+> *"Como podemos aumentar o conhecimento e entendimento da legislação ambiental associada ao CAR pelos pequenos e médios proprietários rurais, para promover a preservação e recuperação florestal?"*
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## 🚀 Funcionalidades
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- **Chat com IA contextualizado** — respostas baseadas na Lei 12.651/2012 e nos dados reais do imóvel
+- **Dois perfis de usuário** — linguagem simples para produtores rurais, técnica para analistas ambientais
+- **Integração com SICAR** — consulta automática por código CAR com dados geoespaciais reais
+- **432.614 imóveis de Pernambuco** carregados em PostGIS para consulta em tempo real
+- **Arquitetura modular** — troca de provedor de IA em uma única classe (compatível com Ollama, Gemini, etc.)
+- **100% responsivo** — funciona no celular, tablet e desktop
+
+---
+
+## 🧩 Personas Atendidas
+
+| Persona | Perfil | Como o CARtilha ajuda |
+|---|---|---|
+| 🌾 **Seu Raimundo** | Pequeno/médio produtor rural | Explica APP, Reserva Legal e benefícios em linguagem simples |
+| 📋 **Luana** | Analista ambiental estadual | Fornece análise técnica, artigos da lei e situação do imóvel |
+
+---
+
+## 🛠️ Stack Tecnológica
+
+| Camada | Tecnologia |
+|---|---|
+| Backend | Laravel 11 + PHP 8.5 |
+| Banco de dados | PostgreSQL 16 + PostGIS 3.4 |
+| IA | Anthropic Claude Sonnet 4.6 (plugável) |
+| Dados geoespaciais | SICAR — shapefiles oficiais via ogr2ogr |
+| Frontend | HTML/CSS/JS + marked.js |
+| Servidor | Nginx + PHP-FPM — Ubuntu 24.04 |
+
+---
+
+## 📦 Instalação
+
+### Pré-requisitos
+
+- PHP 8.2+
+- PostgreSQL 16 + PostGIS 3.4
+- Composer 2+
+- gdal-bin (ogr2ogr)
+- Chave de API Anthropic (ou outro LLM compatível)
+
+### Passos
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clone o repositório
+git clone https://github.com/seu-usuario/cartilha.git
+cd cartilha
 
-php artisan boost:install
+# 2. Instale as dependências
+composer install
+
+# 3. Configure o ambiente
+cp .env.example .env
+php artisan key:generate
+
+# 4. Configure o banco no .env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=cartilha_db
+DB_USERNAME=cartilha
+DB_PASSWORD=sua_senha
+
+ANTHROPIC_API_KEY=sua_chave
+
+# 5. Execute as migrations
+php artisan migrate
+
+# 6. Importe os dados do SICAR
+# Baixe os shapefiles em: https://www.car.gov.br/publico/municipios/downloads
+bash scripts/importar_sicar.sh
+
+# 7. Sirva a aplicação
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 🗂️ Estrutura dos Dados
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Os shapefiles do SICAR são importados para o PostgreSQL via `ogr2ogr`:
 
-## Code of Conduct
+| Tabela | Descrição |
+|---|---|
+| `pe_area_imovel` | Perímetros dos imóveis rurais |
+| `pe_apps` | Áreas de Preservação Permanente |
+| `pe_reserva_legal` | Reservas Legais |
+| `pe_vegetacao_nativa` | Remanescentes de vegetação nativa |
+| `pe_hidrografia` | Hidrografia |
+| `pe_area_consolidada` | Áreas consolidadas |
+| `pe_uso_restrito` | Áreas de uso restrito |
+| `pe_servidao_administrativa` | Servidões administrativas |
+| `pe_area_pousio` | Áreas de pousio |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## 🔌 Troca de Provedor de IA
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+A camada de IA é isolada em `app/Services/AnthropicService.php`. Para usar um modelo alternativo gratuito:
 
-## License
+```bash
+# Exemplo com Ollama (local, sem custo)
+# Substitua a URL e o modelo em AnthropicService.php
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## 📄 Bases Legais
+
+- [Lei nº 12.651/2012 — Código Florestal Brasileiro](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm)
+- [Decreto nº 7.830/2012 — Regulamenta o SICAR](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/decreto/d7830.htm)
+- [Portal de Downloads do SICAR](https://www.car.gov.br/publico/municipios/downloads)
+
+---
+
+## 🏆 Desenvolvido para
+
+**haCARthon 2026** — Maratona de Soluções para o Cadastro Ambiental Rural  
+Promovido por: MGI · FBDS · ENAP · Impact Hub Brasil · Governo da Noruega
+
+---
+
+## 📝 Licença
+
+Este projeto está licenciado sob a [MIT License](LICENSE).
+
+---
+
+<p align="center">
+  Feito com 🌱 para fortalecer a gestão ambiental brasileira
+</p>
